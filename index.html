@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ru">
 <head>
+  <link rel="modulepreload" crossorigin href="./assets/site-blIqcaNJ.js">
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#06090d">
@@ -8,8 +10,11 @@
   <meta name="description" content="Инженерная геодезия. Топосъёмка, вынос границ, разбивка осей и исполнительная съёмка. Посмотрите примеры планов и узнайте стоимость работ для своего участка.">
   <noscript><style>.reader-panel{display:block}.work,header,.model{display:none}</style></noscript>
   <link rel="icon" href="/geosfera-site/mark.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/geosfera-site/assets/index-Bcx0dJGg.js"></script>
-  <link rel="stylesheet" crossorigin href="/geosfera-site/assets/index-DBMqW-f8.css">
+  <link rel="preload" as="image" crossorigin href="/geosfera-site/textures/relief.webp">
+  <link rel="preload" as="image" crossorigin media="(max-width:760px)" href="/geosfera-site/textures/horizon-sm.webp">
+  <link rel="preload" as="image" crossorigin media="(max-width:760px)" href="/geosfera-site/textures/field-ibl-sm.webp">
+  <script type="module" crossorigin src="/geosfera-site/assets/index-bCQsEeJ5.js"></script>
+  <link rel="stylesheet" crossorigin href="/geosfera-site/assets/index-DJ-B4nHX.css">
 <link rel="canonical" href="https://k4now.github.io/geosfera-site/">
   <link rel="stylesheet" href="/geosfera-site/reader.css">
   <meta property="og:title" content="Геодезические работы — Геосфера">
@@ -47,10 +52,40 @@
   </header>
   <main id="home">
     <div class="model">
-      <picture class="poster"><source media="(max-width:760px) and (orientation:portrait)" srcset="/geosfera-site/cover-small.webp"><img src="/geosfera-site/cover.webp" alt="" fetchpriority="high"></picture>
-      <img class="render" alt="" hidden>
-      <canvas id="model" aria-label="Трёхмерная съёмка. Нажмите на участок, чтобы измерить высоту точки. Для вращения потяните в сторону или используйте клавиши влево и вправо" tabindex="0"></canvas>
-      <div class="plate-hit" aria-hidden="true" hidden></div>
+      <div class="loading">
+        <div class="survey-loader">
+          <svg viewBox="-90 -90 180 180" aria-hidden="true">
+            <g class="reticle">
+              <circle r="71"/>
+              <circle r="65" stroke-dasharray="1 9.21"/>
+              <path d="M0 -83v27M0 56v27M-83 0h27M56 0h27"/>
+            </g>
+            <g class="contours" transform="translate(-26 -25)">
+              <path d="M22 4C29-1 35 4 38 11L48 31Q53 44 38 45L15 47C5 48-1 40 4 30L12 15Q15 9 22 4Z"/>
+              <path d="M23 10Q30 5 34 14L42 31Q46 40 35 40L16 41C9 42 6 37 10 30L16 19Q20 12 23 10Z"/>
+              <path d="M23 17Q28 12 31 19L36 30Q38 35 32 35L20 35.5Q12 36 16 29L23 17Z"/>
+              <path d="M25 23Q26 21 27 23L30 29Q31 30 29 30H23Q21 30 22 28Z"/>
+            </g>
+          </svg>
+          <div class="load-label">
+            <span role="status">Загрузка 3D</span>
+            <span class="percent" aria-hidden="true">0%</span>
+          </div>
+          <div class="load-track" role="progressbar" aria-label="Загрузка 3D" aria-valuenow="0"></div>
+          <a class="primary retry" href="">Повторить загрузку</a>
+        </div>
+      </div>
+      <script>
+        // A missing entry bundle cannot report its own network failure.
+        setTimeout(() => {
+          const scene = document.querySelector('.model')
+          if (!scene.hasAttribute('data-started')) {
+            scene.querySelector('[role=status]').textContent = 'Загрузка сайта затянулась. Проверьте соединение.'
+            scene.classList.add('failed')
+          }
+        }, 20000)
+      </script>
+      <canvas id="model" aria-label="Трёхмерная съёмка. Нажмите на участок, чтобы измерить высоту точки. Для вращения потяните в сторону или используйте клавиши влево и вправо" tabindex="-1"></canvas>
       <svg class="datum" aria-hidden="true">
         <line stroke-dasharray="2 5"/>
         <g><circle r="9"/><circle r="2.5"/></g>
