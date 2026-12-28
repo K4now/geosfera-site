@@ -1,0 +1,48 @@
+@font-face{font-family:Reader;src:url(./fonts/manrope-cyrillic-wght-normal.woff2);font-weight:200 800;font-display:swap;unicode-range:U+400-45F,U+2116}
+@font-face{font-family:Reader;src:url(./fonts/manrope-latin-wght-normal.woff2);font-weight:200 800;font-display:swap;unicode-range:U+0-FF,U+2000-206F}
+@font-face{font-family:ReaderMono;src:url(./fonts/ibm-plex-mono-cyrillic-400-normal.woff2);font-display:swap;unicode-range:U+400-45F,U+2116}
+@font-face{font-family:ReaderMono;src:url(./fonts/ibm-plex-mono-latin-400-normal.woff2);font-display:swap;unicode-range:U+0-FF,U+2000-206F}
+#catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.4vw,48px) 7%;padding-block:clamp(45px,5vw,100px);color:white}
+#catalog h2{grid-column:1/-1;font-size:clamp(34px,4.2vw,78px);margin-bottom:.2em}
+#catalog a{display:block;color:inherit;text-decoration:none}
+#catalog h3{font-size:clamp(20px,2vw,36px);line-height:1.2;letter-spacing:-.035em;font-weight:550}
+#catalog a span{display:block;margin-top:.32em;font-size:clamp(14px,1.15vw,21px);line-height:1.45;color:#c3ccd4}
+.reader dt,.rd-crumbs{font:400 clamp(11px,.9vw,15px)/1.5 var(--mono);letter-spacing:.045em;text-transform:uppercase;color:var(--muted)}
+.reader{--muted:#b5bec8;--accent:#ff6b31;background:#06090e;color:white;font:500 clamp(16px,1.3vw,22px)/1.62 Reader,Arial,sans-serif;--mono:ReaderMono,monospace;width:min(89%,1500px);margin:auto;letter-spacing:-.012em}
+.reader :is(h1,h2,p,dl,dd){margin:0}
+.reader a{display:inline-flex;align-items:center;gap:.6em;text-decoration:none;color:inherit;padding-block:8px}
+.reader a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.reader :is(header,footer){display:flex;align-items:center;justify-content:space-between;font-size:.92em;padding-block:1.1em}
+.reader .rd-brand{font-size:clamp(21px,2vw,34px);font-weight:730;letter-spacing:-.05em;gap:.4em}
+.rd-brand img{width:1.55em;height:auto}
+.reader header nav,.rd-crumbs{display:flex;gap:2vw;align-items:center}
+.rd-crumbs{padding-top:1vw;flex-wrap:wrap;gap:0 12px}
+.rd-crumbs a:after{content:'/';margin-left:5px;color:#7a8490}
+.reader :is(h1,h2){font-weight:550;letter-spacing:-.05em;line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
+.reader h1{font-size:clamp(32px,4.55vw,78px)}
+.reader h2{font-size:clamp(27px,2.7vw,45px)}
+.rd-intro,.rd-columns{display:grid;grid-template-columns:44% 49%;justify-content:space-between;align-items:start;padding-block:clamp(22px,3vw,60px)}
+.rd-intro{align-items:center;padding-top:clamp(20px,2.3vw,50px)}
+.rd-intro img{display:block;width:100%;height:auto}
+.reader .rd-model{display:block;padding:0}
+.rd-model span{display:block;margin-top:12px;font-size:.9em}
+.reader p{margin-top:1.2em;color:var(--muted);text-wrap:pretty;max-width:60ch}
+.reader .rd-action{color:var(--accent);font-weight:650}
+.rd-intro .rd-action{margin-top:1.2em}
+.reader dd{margin-top:.3em}
+.reader dd+dt{margin-top:1.6em}
+.rd-note section+section{margin-top:2.4em}
+.rd-note aside,.rd-more{display:flex;flex-direction:column}
+.reader :is(aside,.rd-more) a{padding-block:.55em}
+.reader a:hover,#catalog a:hover h3{color:var(--accent)}
+.reader .rd-action:hover{color:white}
+@media(max-width:850px){
+  #catalog{grid-template-columns:1fr}
+  .rd-intro,.rd-columns{grid-template-columns:100%;gap:30px}
+  .rd-note aside{order:1}
+  .reader h1{font-size:clamp(28px,8.35vw,54px)}
+  .reader header nav{gap:4vw;font-size:14px}
+  .rd-crumbs{padding-top:20px;font-size:10px}
+  .rd-crumbs span{width:100%}
+}
+@media(max-width:380px){.reader header nav{font-size:12px;gap:10px}.reader .rd-brand{font-size:19px}}
